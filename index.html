@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>抽屜鑑價所｜你家抽屜躺著多少錢？</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:#fff7e8;color:#2b2118}
+.wrap{max-width:760px;margin:auto;padding:14px 14px 54px}
+.hero{border-radius:26px;padding:24px 18px;color:#fff;background:radial-gradient(circle at 88% 0,rgba(45,212,191,.65),transparent 45%),linear-gradient(145deg,#92400e,#d97706)}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.14em;background:rgba(255,255,255,.18);padding:5px 10px;border-radius:999px}
+h1{font-size:34px;margin:12px 0 6px}h2{font-size:21px;margin:2px 0 10px}.sub{line-height:1.65;margin:0;opacity:.95}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:16px}.stats div{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.28);border-radius:15px;padding:11px 4px;text-align:center}.stats b{display:block;font-size:18px}.stats span{font-size:11px}
+.card{background:#fff;border-radius:22px;padding:18px 16px;margin:14px 0;box-shadow:0 6px 24px rgba(146,64,14,.13)}
+.muted{color:#7a6a58;font-size:14px;line-height:1.65}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.item{border:2px solid #f3e3c3;background:#fffaf0;border-radius:18px;padding:14px 6px;text-align:center;cursor:pointer;font:inherit}
+.item.on{border-color:#d97706;background:#fef3c7;box-shadow:0 0 0 3px rgba(217,119,6,.18)}
+.item b{display:block;margin-top:7px;font-size:14px}.item span{font-size:11px;color:#b45309;font-weight:800}
+button{font:inherit;cursor:pointer}.btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;background:linear-gradient(90deg,#d97706,#0f766e);color:#fff;font-weight:900;font-size:16px;margin-top:12px}
+.btn.ghost{background:#fef3c7;color:#92400e}
+select{width:100%;padding:12px;border-radius:12px;border:2px solid #f3e3c3;font:inherit;font-weight:700;background:#fff}
+.check{display:flex;justify-content:space-between;gap:10px;background:#fffaf0;border:1px solid #f3e3c3;border-radius:14px;padding:12px;margin:8px 0;font-weight:700}
+.price{font-size:38px;font-weight:900;color:#92400e}.range{height:16px;border-radius:999px;background:linear-gradient(90deg,#fde68a,#d97706,#0f766e);position:relative;margin:14px 0 6px}
+.pin{position:absolute;top:-7px;width:30px;height:30px;border-radius:50%;background:#fff;border:4px solid #92400e;transform:translateX(-50%)}
+.bar{margin:10px 0}.lbl{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:#7a6a58}.track{height:14px;background:#f3e3c3;border-radius:999px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#f59e0b,#0f766e);border-radius:999px}
+.vault-item{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #f3e3c3;padding:11px 0;font-weight:700}
+.del{border:0;background:#fee2e2;color:#991b1b;border-radius:9px;padding:5px 9px;font-weight:800}
+textarea{width:100%;border-radius:12px;border:2px solid #f3e3c3;padding:11px;font:inherit}
+.stamp{display:inline-block;border:3px solid #0f766e;color:#0f766e;border-radius:10px;padding:3px 9px;font-weight:900;transform:rotate(-4deg)}
+a{color:#b45309}
+</style></head><body><div class="wrap">
+<header class="hero"><span class="eyebrow">第二輪 · CLAUDE 主導</span>
+<h1>抽屜鑑價所</h1><p class="sub">舊 Kindle、Game Boy、底片機別急著丟。三分鐘盤點，看看你家抽屜躺著多少錢，該賣還是該留。</p>
+<div class="stats"><div><b>熱搜前 4</b><span>全是電子書閱讀器</span></div><div><b>×15</b><span>遊戲機搜尋暴增</span></div><div><b>逾 1.3 萬</b><span>賣家平均進帳</span></div></div>
+<svg viewBox="0 0 700 110" style="width:100%;margin-top:8px" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"><rect x="250" y="38" width="200" height="58" rx="10" fill="rgba(255,255,255,.18)"/><path d="M250 38 L285 12 H415 L450 38 M350 38 v24"/></g><circle cx="350" cy="72" r="11" fill="#fde68a"/><g fill="#fde68a"><circle cx="170" cy="34" r="6"/><circle cx="530" cy="28" r="6"/><circle cx="590" cy="66" r="5"/><circle cx="110" cy="70" r="5"/></g></svg>
+</header>
+
+<section class="card"><h2>1. 選一件抽屜寶物</h2><div class="grid" id="items"></div>
+<p class="muted">行情為範例參考區間（2026/12 整理），非即時成交價、非保證價。</p>
+<label class="muted">型號／版本</label><select id="model"></select></section>
+
+<section class="card"><h2>2. 狀況健檢（勾了估價即時跳）</h2><div id="checks"></div>
+<div class="muted">目前估價（中位）</div><div class="price" id="price">—</div>
+<div class="range"><div class="pin" id="pin"></div></div>
+<div class="lbl"><span id="low"></span><span id="verdict"></span><span id="high"></span></div>
+<p class="muted" id="netTxt"></p>
+<button class="btn" id="addVault">收入我的寶藏冊</button></section>
+
+<section class="card"><h2>3. 我的抽屜身價</h2>
+<div class="price" id="vaultTotal">NT$0</div>
+<div class="bar"><div class="lbl"><span>對照賣家平均進帳 1.3 萬</span><span id="vaultPct">0%</span></div><div class="track"><div class="fill" id="vaultBar" style="width:0%"></div></div></div>
+<p class="muted" id="rankTxt">先收入一件寶物，看看你的段位。</p>
+<div id="vaultList"></div>
+<button class="btn ghost" id="copyShare">複製身價分享文</button>
+<textarea id="shareTxt" rows="3" readonly placeholder="分享文會出現在這裡"></textarea></section>
+
+<section class="card"><h2>4. 上架包產生器</h2>
+<p class="muted">誠實揭露瑕疵反而賣得快。產生標題、描述與拍照清單，貼到你慣用的平台即可（本頁不媒合交易、不碰金流）。</p>
+<button class="btn" id="makeListing">產生上架文案</button>
+<textarea id="listing" rows="9" readonly placeholder="上架文案會出現在這裡"></textarea>
+<p class="muted">出售前必做：解除帳號綁定、清除照片與記憶卡、恢復原廠設定。</p></section>
+
+<p class="muted">趨勢來源：<a href="https://press.carousell.com/2026/12/09/%e4%ba%8c%e6%89%8b%e9%a2%a8%e6%bd%ae%e6%ad%a3%e5%a4%af%ef%bc%8c%e7%9c%8b%e5%8f%b0%e7%81%a3%e4%ba%ba%e5%a6%82%e4%bd%95%e7%94%a8%e5%a5%bd%e7%89%a9%e7%8e%a9%e5%87%ba%e7%94%9f%e6%b4%bb%e6%96%b0%e6%85%8b/">旋轉拍賣《2026 年度二手趨勢報告》</a>（台灣熱搜前四為閱讀器、遊戲機搜尋 ×15、相機翻 4 倍、賣家平均進帳逾 1.3 萬）。資料只存你的手機。</p>
+</div>
+<script>
+const $=s=>document.querySelector(s),fmt=n=>'NT$'+Math.round(n).toLocaleString();
+const icon=p=>`<svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#92400e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const catalog=[
+{name:'電子書閱讀器',tag:'熱搜霸榜',svg:icon('<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 7h6M9 11h6"/>'),models:[['Kindle Paperwhite（近兩代）',3200],['Kobo Libra',3600],['Boox 彩色閱讀器',6800],['舊款 Kindle 基本版',1200]],trend:'趁熱賣：需求正在高點'},
+{name:'復古掌機',tag:'搜尋 ×15',svg:icon('<rect x="4" y="7" width="16" height="10" rx="4"/><path d="M8 10v4M6 12h4"/><circle cx="16" cy="11" r="1" fill="#92400e"/><circle cx="18" cy="14" r="1" fill="#92400e"/>'),models:[['Game Boy Advance',2800],['Nintendo 3DS',4200],['PSP',2200],['Game Boy 原版',3600]],trend:'可留可賣：收藏熱度上升中'},
+{name:'底片／CCD 相機',tag:'搜尋翻 4 倍',svg:icon('<rect x="3" y="8" width="18" height="12" rx="2"/><circle cx="12" cy="14" r="3.5"/><path d="M8 8l1.5-3h5L16 8"/>'),models:[['經典底片機（如 FM2 類）',8500],['輕便 CCD 數位相機',2600],['傻瓜底片機',1800]],trend:'先檢查再決定：狀況決定一切'},
+{name:'遊戲主機',tag:'日常熱門',svg:icon('<rect x="3" y="9" width="18" height="8" rx="4"/><path d="M7 12v2M6 13h2"/><circle cx="16" cy="12" r="1" fill="#92400e"/><circle cx="18" cy="14" r="1" fill="#92400e"/>'),models:[['Switch OLED',7200],['Switch 一般版',5200],['PS5 光碟版',11500]],trend:'趁新機話題賣：別等跌價'},
+{name:'隨身聽／iPod',tag:'懷舊回潮',svg:icon('<rect x="7" y="3" width="10" height="18" rx="2"/><circle cx="12" cy="15" r="3"/><rect x="9.5" y="6" width="5" height="4"/>'),models:[['iPod Classic',4500],['iPod nano',1600],['卡帶隨身聽',2400]],trend:'情懷價：完整盒裝最加分'},
+{name:'平板／舊筆電',tag:'變現主力',svg:icon('<rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/>'),models:[['iPad（近三代）',7800],['舊款 iPad',3200],['文書筆電',6500]],trend:'趁還能更新系統時賣'}];
+const checksDef=[['功能完全正常',0],['電池健康（續航正常）',.12],['螢幕無烙印／無刮傷',.10],['原盒與配件齊全',.12],['外觀近全新',.08],['有明顯瑕疵（誠實揭露）',-.18],['電池膨脹／無法開機',-.45]];
+let cur=0,modelIdx=0;
+function renderItems(){$('#items').innerHTML=catalog.map((c,i)=>`<button class="item ${i===cur?'on':''}" data-i="${i}">${c.svg}<b>${c.name}</b><span>${c.tag}</span></button>`).join('');
+document.querySelectorAll('.item').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;modelIdx=0;renderItems();renderModels()})}
+function renderModels(){$('#model').innerHTML=catalog[cur].models.map((m,i)=>`<option value="${i}">${m[0]}（範例中位 ${fmt(m[1])}）</option>`).join('');calc()}
+$('#model').onchange=e=>{modelIdx=+e.target.value;calc()};
+$('#checks').innerHTML=checksDef.map((c,i)=>`<label class="check"><span><input type="checkbox" data-k="${i}" ${i<2?'checked':''}> ${c[0]}</span><span>${c[1]>0?'+':''}${Math.round(c[1]*100)}%</span></label>`).join('');
+document.querySelectorAll('[data-k]').forEach(c=>c.onchange=calc);
+function estimate(){const base=catalog[cur].models[modelIdx][1];let f=1;
+document.querySelectorAll('[data-k]:checked').forEach(c=>f+=checksDef[+c.dataset.k][1]);
+return Math.max(200,base*f)}
+function calc(){const p=estimate(),low=p*.82,high=p*1.18;
+$('#price').textContent=fmt(p);$('#low').textContent='低 '+fmt(low);$('#high').textContent='高 '+fmt(high);
+$('#pin').style.left='50%';$('#verdict').innerHTML=`<span class="stamp">${catalog[cur].trend.split('：')[0]}</span>`;
+const net=p*.9-120;$('#netTxt').textContent=`${catalog[cur].trend}。扣平台費約 10% 與運費包材後，預估到手約 ${fmt(net)}（面交可省手續費）。`}
+let vault=JSON.parse(localStorage.getItem('vault-items')||'[]');
+function saveVault(){localStorage.setItem('vault-items',JSON.stringify(vault));renderVault()}
+function renderVault(){const total=vault.reduce((s,v)=>s+v.price,0);
+$('#vaultTotal').textContent=fmt(total);const pct=Math.min(100,total/130);$('#vaultBar').style.width=pct+'%';$('#vaultPct').textContent=Math.round(total/130)+'%';
+$('#rankTxt').textContent=total===0?'先收入一件寶物，看看你的段位。':total>=30000?'段位：沉睡的寶藏龍。你的抽屜比很多人的年終還值錢。':total>=13000?'段位：鑑價高手。已超過賣家平均進帳 1.3 萬。':total>=5000?'段位：挖寶新手。再翻一個抽屜就追上平均了。':'段位：剛開寶箱。繼續盤點，驚喜在後面。';
+$('#vaultList').innerHTML=vault.map((v,i)=>`<div class="vault-item"><span>${v.name}</span><span>${fmt(v.price)} <button class="del" data-d="${i}">移除</button></span></div>`).join('')||'<p class="muted">寶藏冊還是空的。</p>';
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{vault.splice(+b.dataset.d,1);saveVault()})}
+$('#addVault').onclick=()=>{vault.push({name:catalog[cur].models[modelIdx][0],price:Math.round(estimate())});saveVault();
+$('#addVault').textContent='已收入寶藏冊，再盤一件？';setTimeout(()=>$('#addVault').textContent='收入我的寶藏冊',1600)};
+$('#copyShare').onclick=async()=>{const total=vault.reduce((s,v)=>s+v.price,0);
+const best=vault.length?[...vault].sort((a,b)=>b.price-a.price)[0].name:'還沒盤點';
+$('#shareTxt').value=`我的抽屜身價 ${fmt(total)}，最值錢的是「${best}」。你家抽屜躺著多少錢？來抽屜鑑價所盤點看看。`;
+try{await navigator.clipboard.writeText($('#shareTxt').value);$('#copyShare').textContent='已複製，去挑戰朋友'}catch(e){$('#shareTxt').select()}};
+$('#makeListing').onclick=()=>{const m=catalog[cur].models[modelIdx][0],p=Math.round(estimate());
+const good=[...document.querySelectorAll('[data-k]:checked')].map(c=>checksDef[+c.dataset.k][0]);
+$('#listing').value=`${m}｜狀況良好｜${fmt(p)}\n\n狀況：${good.join('、')||'請補充'}\n出售原因：抽屜整理，幫它找新主人。\n交易：面交優先，寄送運費另計。\n\n拍照清單（8 張）：正面、背面、螢幕亮起畫面、序號頁、配件全家福、瑕疵特寫、充電畫面、盒裝。\n出售前已解除帳號綁定並清除個人資料。`};
+renderItems();renderModels();renderVault();
+</script></body></html>
